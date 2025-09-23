@@ -112,9 +112,6 @@ const bodyParser = require('body-parser');
 const app = express();
 const PORT =   4000;
 
-// นำ Client ID และ Client Secret ของคุณมาใส่ที่นี่
-const CLIENT_ID = '179314587072-iap68qkpgrou24dtjbdipa2tgavosnh0.apps.googleusercontent.com';
-const CLIENT_SECRET = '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';
 
 const client = new OAuth2Client(CLIENT_ID);
 
