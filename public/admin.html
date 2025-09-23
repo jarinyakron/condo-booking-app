@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบหลังบ้าน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8 bg-gray-100 font-sans">
+    <div class="container mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">ระบบจัดการห้องพัก</h1>
+        <div id="admin-dashboard" class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-4">สถานะห้องพักทั้งหมด</h2>
+            <table class="w-full text-left table-auto">
+                <thead>
+                    <tr class="bg-gray-200 text-gray-700 uppercase text-sm leading-normal">
+                        <th class="py-3 px-6">หมายเลขห้อง</th>
+                        <th class="py-3 px-6">สถานะ</th>
+                        <th class="py-3 px-6">ดำเนินการ</th>
+                    </tr>
+                </thead>
+                <tbody id="room-table-body" class="text-gray-600 text-sm font-light">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

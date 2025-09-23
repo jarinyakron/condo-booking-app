@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🏦TUANG NGERN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@400;600&display=swap" rel="stylesheet">
+    
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo-brand">
+                <img src="image/LOLO.png" alt="โลโก้" class="logo-img" />
+            </a>
+            <span class="logo-text">TUANG NGERN</span>
+              <button class="hamburger" id="hamburgerBtn">☰</button>
+<ul id="mobileMenu" class="nav-menu">
+  <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+  <li><a href="booking.html" class="nav-link">จองห้อง</a></li>
+  <li><a href="facilities.html" class="nav-link">สิ่งอำนวยความสะดวก</a></li>
+  <li><a href="contact.html" class="nav-link">ติดต่อเรา</a></li>
+</ul>
+    </div>
+</nav>
+<script>
+// toggle menu
+document.getElementById("hamburgerBtn").addEventListener("click", () => {
+  document.getElementById("mobileMenu").classList.toggle("active");
+});
+</script>
+
+<div class="main-banner" id="banner">
+    <div class="slides">
+        <img src="image/slide1.png" alt="ภาพ 1" class="slide is-active" />
+        <img src="image/slide2.png" alt="ภาพ 2" class="slide" />
+        <img src="image/slide3.png" alt="ภาพ 3" class="slide" />
+    </div>
+    <div class="dots" role="tablist" aria-label="เลือกสไลด์">
+        <button class="dot is-active" role="tab" aria-selected="true" aria-label="สไลด์ 1" data-index="0"></button>
+        <button class="dot" role="tab" aria-selected="false" aria-label="สไลด์ 2" data-index="1"></button>
+        <button class="dot" role="tab" aria-selected="false" aria-label="สไลด์ 3" data-index="2"></button>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+        let currentIndex = 0;
+        let slideInterval;
+         function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("is-active", i === index);
+                dots[i].classList.toggle("is-active", i === index);
+                dots[i].setAttribute("aria-selected", i === index);
+            });
+            currentIndex = index;
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                let nextIndex = (currentIndex + 1) % slides.length;
+                showSlide(nextIndex);
+            }, 3000);
+        }
+
+        // คลิกที่จุดเพื่อเปลี่ยนสไลด์
+        dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                clearInterval(slideInterval); // หยุดอัตโนมัติชั่วคราวเวลาเปลี่ยนเอง
+                showSlide(index);
+                startAutoSlide(); // เริ่มอัตโนมัติใหม่
+            });
+        });
+        showSlide(currentIndex);
+        startAutoSlide();
+    });
+</script>
+
+<div class="slide-text-inline-container">
+        <div class="slide-text-inline">
+            <div class="subtitle highlight" style="background-color: black; color: white; padding: 10px;">
+                คอนโดหรูทำเลใหม่ น่าลงทุน ปล่อยเช้าก็คุ้ม ... อยู่เองก็ครบ!
+            </div>
+            <div class="contact-bar">
+                <div class="contact-info">
+                    <span>สอบถามข้อมูลเพิ่มเติมโทร</span>
+                    <i class="fas fa-phone-alt"></i>
+                    <span>065-357-3888</span>
+                </div>
+                <div class="contact-info">
+                    <span>หรือ Line @tuangnern</span>
+                    <i class="fab fa-line"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+  <!-- Language Switch -->
+  <div class="container mx-auto text-center my-4">
+    <button onclick="setLanguage('th')" class="px-4 py-2 bg-blue-500 text-white rounded-full mx-2">TH</button>
+    <button onclick="setLanguage('en')" class="px-4 py-2 bg-gray-500 text-white rounded-full mx-2">EN</button>
+  </div>
+  <div class="header text-center">
+    <h1 id="title"></h1>
+    <p id="content"></p>
+  </div>
+
+<section class="section-fullbleed">
+    <div class="highlight-wrap">
+        <div class="highlight-grid">
+            <h1 class="highlight-title">Project Highlight</h1>
+
+            <section class="left">
+                <figure class="card">
+                    <img src="image/room1.webp" alt="Feature wall"/>
+                    <figcaption>room1.webp</figcaption>
+                </figure>
+
+                <figure class="card">
+                    <img src="image/room2.webp" alt="Feature wall"/>
+                    <figcaption>bedroom</figcaption>
+                </figure>
+            </section>
+
+            <section class="center">
+                <figure class="card">
+                    <span class="badge">31–60 ตร.ม.</span>
+                    <img src="image/room4.webp" alt="Feature wall"/>
+                    <figcaption>  </figcaption>
+                </figure>
+            </section>
+
+            <section class="right">
+                <figure class="card">
+                    <img src="image/room5.webp" alt="Feature wall"/>
+                    <figcaption>footpath</figcaption>
+                </figure>
+
+                <figure class="card">
+                    <img src="image/room3.webp" alt="Entrance"/>
+                    <figcaption>entrance</figcaption>
+                </figure>
+            </section>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+    <script>
+        const translations = {
+            th: {
+                title: "ยินดีต้อนรับสู่ ตวงเงิน คอนโดมิเนียม",
+                content: "จองห้องพักง่าย สะดวก และรวดเร็ว พร้อมภาพ 360 องศา",
+                pageTitle: "ยินดีต้อนรับสู่ ตวงเงิน คอนโดมิเนียม"
+            },
+            en: {
+                title: "Welcome to TUANG NGERN",
+                content: "Book a room easily, conveniently, and quickly with 360° view",
+                pageTitle: "Welcome to TUANG NGERN condominium"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.getElementById("title").textContent = translations[lang].title;
+            document.getElementById("content").textContent = translations[lang].content;
+            document.title = translations[lang].pageTitle;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('th');
+
+            // Initialize Pannellum Viewer
+            pannellum.viewer('panorama', {
+                "default": {
+                    "firstScene": "room1",
+                    "autoLoad": true,
+                    "showZoomControl": true
+                },
+                "scenes": {
+                    "room1": {
+                        "title": "ห้องนั่งเล่น",
+                        "hfov": 110,
+                        "pitch": -3,
+                        "yaw": 130,
+                        "type": "equirectangular",
+                        "panorama": "image/room1.jpg",
+                        "hotSpots": [{
+                            "pitch": -2.1,
+                            "yaw": -100,
+                            "type": "scene",
+                            "text": "ไปที่ห้องนอน",
+                            "sceneId": "room2",
+                            "target": -45
+                        }]
+                    },
+                    "room2": {
+                        "title": "ห้องนอน",
+                        "hfov": 110,
+                        "yaw": 50,
+                        "type": "equirectangular",
+                        "panorama": "image/room2.jpg",
+                        "hotSpots": [{
+                            "pitch": -1,
+                            "yaw": 110,
+                            "type": "scene",
+                            "text": "กลับไปที่ห้องนั่งเล่น",
+                            "sceneId": "room1",
+                            "target": 0
+                        }]
+                    }
+                }
+            });
+        });
+    </script>
+    
+        <section class="vr-row">
+    <div class="vr-col">
+        <div class="frame kuula-frame">
+            <div class="vr-media">
+                <script src="https://static.kuula.io/embed.js"
+                    data-kuula="https://kuula.co/share/h8WTn?logo=1&info=1&fs=1&vr=0&zoom=1&sd=1&thumbs=1&margin=3&keys=0"
+                    data-width="100%" data-height="640px"></script>
+            </div>
+        </div>
+    </div>
+ 
+
+    <div class="vr-col">
+        <div class="frame pannellum-frame">
+            <div class="vr-media">
+                <div id="panorama"></div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+    
+    <div class="virtual-tour-section">
+        <h3>ภาพถนนรอบโครงการ (Street View)</h3>
+        <div class="map-embed">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!4v1753782584359!6m8!1m7!1sCAoSHENJQUJJaEFQZWdCLTk3ZE5XUUJKWko2cVBMT1A.!2m2!1d13.66168779083866!2d101.3775459692255!3f34.02!4f7.099999999999994!5f0.7820865974627469"
+                style="border:0;"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+  <section class="facilities-section">
+  <h2 class="facilities-title">สิ่งอำนวยความสะดวก</h2>
+  <div class="card-container">
+    <div class="facility-card">
+      <i class="fas fa-wind icon-left"></i>
+      <h3>แอร์</h3>
+      <p>เย็นสบายทั่วทุกมุมห้อง</p>
+    </div>
+    <div class="facility-card">
+      <i class="fas fa-couch icon-left"></i>
+      <h3>เฟอร์นิเจอร์</h3>
+      <p>เตียง ตู้ โต๊ะ ครบชุด</p>
+    </div>
+    <div class="facility-card">
+      <i class="fas fa-shower icon-left"></i>
+      <h3>เครื่องทำน้ำอุ่น</h3>
+      <p>อาบน้ำอุ่นสบาย ผ่อนคลายทุกเวลา</p>
+    </div>
+    <div class="facility-card">
+      <i class="fas fa-id-card icon-left"></i>
+      <h3>ระบบคีย์การ์ด</h3>
+      <p>เข้า-ออกอาคารปลอดภัย</p>
+    </div>
+    <div class="facility-card">
+      <i class="fas fa-door-closed icon-left"></i>
+      <h3>Digital Doorlock</h3>
+      <p>ประตูดิจิทัลทุกห้อง</p>
+    </div>
+    <div class="facility-card">
+      <i class="fas fa-shield-alt icon-left"></i>
+      <h3>กล้องวงจรปิด</h3>
+      <p>CCTV และ รปภ. 24 ชม.</p>
+    </div>
+  </div>
+</section>
+<div style="font-family: 'Segoe UI', sans-serif; color: #000000; line-height: 1.8; padding: 20px; max-width: 600px; margin: auto;">
+    <h2 style="text-align: center; color: #000000; margin-bottom: 30px;">สถานที่ใกล้เคียง</h2>
+</div>
+
+<div class="card-container nearby-section">
+
+    <a href="https://maps.app.goo.gl/h3CK56fFhHMAWbCaA" 
+        target="_blank" 
+        class="clickable-card" 
+        aria-label="เปิดแผนที่: นิคมอุตสาหกรรมเกตเวย์ซิตี้" 
+        style="background-image: url('image/gateway-city.jpg');">
+        <div class="card-content">
+            <i class="fas fa-map-marker-alt icon-left"></i>
+            <div class="text-group">
+                <h3>10 นาที</h3>
+                <p>นิคมอุตสาหกรรมเกตเวย์ซิตี้</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="https://maps.app.goo.gl/eqx1Ca6c5fMJ2qKM8" 
+        target="_blank" 
+        class="clickable-card" 
+        aria-label="เปิดแผนที่: วิทยาลัยเทคนิคพนมสารคาม" 
+        style="background-image: url('image/background-image.jpg');">
+        <div class="card-content">
+            <i class="fas fa-school icon-left"></i>
+            <div class="text-group">
+                <h3>8 นาที</h3>
+                <p>วิทยาลัยเทคนิคพนมสารคาม</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="https://maps.app.goo.gl/czZdgv6sV5NfdHBM8" 
+        target="_blank" 
+        class="clickable-card" 
+        aria-label="เปิดแผนที่: โรงพยาบาลพนมสารคาม" 
+        style="background-image: url('image/phanomsarakham-hospital.jpg');">
+        <div class="card-content">
+            <i class="fas fa-hospital icon-left"></i>
+            <div class="text-group">
+                <h3>12 นาที</h3>
+                <p>โรงพยาบาลพนมสารคาม</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="https://maps.app.goo.gl/cXTLHdM1Xvs2enGW7" 
+        target="_blank" 
+        class="clickable-card" 
+        aria-label="เปิดแผนที่: โรงพยาบาลสนามชัยเขต" 
+        style="background-image: url('image/sanamchai-khet-hospital.jpg');">
+        <div class="card-content">
+            <i class="fas fa-hospital icon-left"></i>
+            <div class="text-group">
+                <h3>15 นาที</h3>
+                <p>โรงพยาบาลสนามชัยเขต</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="https://www.google.com/maps/search/13.743181,101.313925" 
+        target="_blank" 
+        class="clickable-card" 
+        aria-label="เปิดแผนที่: 7-11 (เซเว่น-อีเลฟเว่น)" 
+        style="background-image: url('image/7eleven.jpg');">
+        <div class="card-content">
+            <i class="fas fa-store icon-left"></i>
+            <div class="text-group">
+                <h3>5 นาที</h3>
+                <p>7-11 (เซเว่น-อีเลฟเว่น)</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="https://www.google.com/maps/place/13.911377,101.576933" 
+        target="_blank" 
+        class="clickable-card" 
+        aria-label="เปิดแผนที่: สวนอุตสาหกรรมนิคมโรจนะ ปราจีนบุรี" 
+        style="background-image: url('image/rojana-pracinburi-industrial-park.jpg');">
+        <div class="card-content">
+            <i class="fas fa-industry icon-left"></i>
+            <div class="text-group">
+                <h3>20 นาที</h3>
+                <p>สวนอุตสาหกรรมนิคมโรจนะ ปราจีนบุรี</p>
+            </div>
+        </div>
+    </a>
+
+</div>
+<script>
+        const USE_DIRECTIONS = false;
+        document.querySelectorAll('.clickable-card').forEach(card => {
+            const place = (card.dataset.place || '').trim();
+            if (!place) return;
+            const base = USE_DIRECTIONS
+                ? 'https://www.google.com/maps/dir/?api=1&destination='
+                : 'https://www.google.com/maps/search/?api=1&query=';
+            card.href = base + encodeURIComponent(place);
+            card.target = '_blank';
+            card.rel = 'noopener';
+        });
+    </script>
+
+    <div style="font-family: 'Segoe UI', sans-serif; color: #000000; line-height: 1.8; padding: 20px; max-width: 600px; margin: auto;">
+        <h2 style="text-align: center; color: #000000; margin-bottom: 30px;">แบบแปลนโครงการ</h2>
+    </div>
+    <img src="image/113.png" alt="แปลนบ้าน" class="full-width-image" />
+    <a href="https://maps.app.goo.gl/Z4vf2emmVEJ38TKKA" target="_blank">
+        <img src="image/map.png" alt="แผนที่ TUANG NGERN" class="full-width-image" />
+    </a>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ลงชื่อเข้าใช้ด้วย Google</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<a href="/auth/facebook">
+  <button style="padding:10px 20px; background-color:#4267B2; color:white; border:none; border-radius:5px;">
+    Login with Facebook
+  </button>
+</a>
+
+<body>
+
+    <h2>เข้าสู่ระบบเว็บไซต์คอนโด</h2>
+
+    <div id="g_id_onload"
+         data-client_id="179314587072-iap68qkpgrou24dtjbdipa2tgavosnh0.apps.googleusercontent.com"
+         data-context="signin"
+         data-ux_mode="popup"
+         data-callback="handleCredentialResponse"
+         data-auto_prompt="false">
+    </div>
+
+    <div class="g_id_signin"
+         data-type="standard"
+         data-shape="pill"
+         data-theme="outline"
+         data-text="signin_with"
+         data-size="large"
+         data-logo_alignment="left">
+    </div>
+
+    <script>
+        // ฟังก์ชันนี้จะถูกเรียกเมื่อผู้ใช้ลงชื่อเข้าใช้สำเร็จ
+        function handleCredentialResponse(response) {
+            // 'response.credential' คือ ID Token ที่มีข้อมูลผู้ใช้
+            console.log("Encoded JWT ID token: " + response.credential);
+
+            // ส่ง ID Token ไปให้โค้ดหลังบ้านของคุณเพื่อยืนยันตัวตน
+            fetch('/api/google-verify', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ token: response.credential })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Login successful:', data.user);
+                    // นำผู้ใช้ไปยังหน้าถัดไป เช่น หน้า Dashboard
+                    window.location.href = '/dashboard'; 
+                } else {
+                    console.error('Login failed:', data.error);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+
+   <section class="intro">
+  <h2>เริ่มต้นจองห้องพักของคุณวันนี้</h2>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSftE6WEjNFjHYD0coHq7aLEG41vVd7YLeloDIHW5--P2XzZag/viewform" 
+     target="_blank" 
+     class="booking-btn">
+     จองห้อง
+  </a>
+</section>
+
+<title>ระบบจองห้อง</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+    </style>
+      
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p>326/1 ถนนอุดมสุข แขวงบางนาเหนือ เขตบางนา กรุงเทพมหานคร 10260</p>
+            </div>
+            <div class="footer-center">
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://line.me" target="_blank" class="social-icon"><i class="fab fa-line"></i></a>
+                </div>
+                <p>📞 065-357-3888 📞 062-178-5888 📱 Line: @tuangnern</p>
+                <p>© 2025 TUANG NGERN Condominium</p>
+            </div>
+            <div class="footer-right">
+                <p><a href="#" style="color: rgb(255, 255, 255); text-decoration: underline;">เงื่อนไข</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
