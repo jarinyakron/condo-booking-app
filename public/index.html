@@ -1,44 +1,48 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🏦TUANG NGERN</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@400;600&display=swap" rel="stylesheet">
-    
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🏦TUANG NGERN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
 </head>
 <body>
-    <nav class="navbar">
+   <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo-brand">
                 <img src="image/LOLO.png" alt="โลโก้" class="logo-img" />
+                <span class="logo-text">TUANG NGERN</span>
             </a>
-            <span class="logo-text">TUANG NGERN</span>
-              <button class="hamburger" id="hamburgerBtn">☰</button>
-<ul id="mobileMenu" class="nav-menu">
-  <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
-  <li><a href="booking.html" class="nav-link">จองห้อง</a></li>
-  <li><a href="facilities.html" class="nav-link">สิ่งอำนวยความสะดวก</a></li>
-  <li><a href="contact.html" class="nav-link">ติดต่อเรา</a></li>
-</ul>
-    </div>
-</nav>
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+            <ul id="mobileMenu" class="nav-menu">
+                <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+                <li><a href="booking.html" class="nav-link">จองห้อง</a></li>
+                <li><a href="facilities.html" class="nav-link">สิ่งอำนวยความสะดวก</a></li>
+                <li><a href="contact.html" class="nav-link">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+    </nav>
 <script>
 // toggle menu
 document.getElementById("hamburgerBtn").addEventListener("click", () => {
   document.getElementById("mobileMenu").classList.toggle("active");
 });
 </script>
+
+<div class="main-container">
 
 <div class="main-banner" id="banner">
     <div class="slides">
@@ -54,11 +58,15 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
 </div>
 <script>
     document.addEventListener("DOMContentLoaded", () => {
+        // ========================================================
+// วางโค้ดส่วนนี้ไว้ข้างใน document.addEventListener
+// ========================================================
+
         const slides = document.querySelectorAll(".slide");
         const dots = document.querySelectorAll(".dot");
         let currentIndex = 0;
         let slideInterval;
-         function showSlide(index) {
+          function showSlide(index) {
             slides.forEach((slide, i) => {
                 slide.classList.toggle("is-active", i === index);
                 dots[i].classList.toggle("is-active", i === index);
@@ -66,6 +74,7 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
             });
             currentIndex = index;
         }
+        
 
         function startAutoSlide() {
             slideInterval = setInterval(() => {
@@ -105,7 +114,6 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
             </div>
         </div>
     </div>
-  <!-- Language Switch -->
   <div class="container mx-auto text-center my-4">
     <button onclick="setLanguage('th')" class="px-4 py-2 bg-blue-500 text-white rounded-full mx-2">TH</button>
     <button onclick="setLanguage('en')" class="px-4 py-2 bg-gray-500 text-white rounded-full mx-2">EN</button>
@@ -115,47 +123,6 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
     <p id="content"></p>
   </div>
 
-<section class="section-fullbleed">
-    <div class="highlight-wrap">
-        <div class="highlight-grid">
-            <h1 class="highlight-title">Project Highlight</h1>
-
-            <section class="left">
-                <figure class="card">
-                    <img src="image/room1.webp" alt="Feature wall"/>
-                    <figcaption>room1.webp</figcaption>
-                </figure>
-
-                <figure class="card">
-                    <img src="image/room2.webp" alt="Feature wall"/>
-                    <figcaption>bedroom</figcaption>
-                </figure>
-            </section>
-
-            <section class="center">
-                <figure class="card">
-                    <span class="badge">31–60 ตร.ม.</span>
-                    <img src="image/room4.webp" alt="Feature wall"/>
-                    <figcaption>  </figcaption>
-                </figure>
-            </section>
-
-            <section class="right">
-                <figure class="card">
-                    <img src="image/room5.webp" alt="Feature wall"/>
-                    <figcaption>footpath</figcaption>
-                </figure>
-
-                <figure class="card">
-                    <img src="image/room3.webp" alt="Entrance"/>
-                    <figcaption>entrance</figcaption>
-                </figure>
-            </section>
-        </div>
-    </div>
-</section>
-
-<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
     <script>
         const translations = {
@@ -233,17 +200,605 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
             </div>
         </div>
     </div>
- 
+</div>
 
-    <div class="vr-col">
-        <div class="frame pannellum-frame">
-            <div class="vr-media">
-                <div id="panorama"></div>
+
+<iframe width="100%" height="640" frameborder="0" allow="xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen scrolling="no" src="https://kuula.co/share/collection/7DwCQ?logo=1&info=1&fs=1&vr=0&zoom=1&sd=1&autorotate=0.57&thumbs=1&margin=3&keys=0"></iframe>
+
+
+<style>
+  :root {
+    --bg: #0b0b0b;
+    --card: #ffffff;
+    --overlay: rgba(0, 0, 0, 0.85);
+  }
+  .gallery-buttons-container {
+    display: flex;
+    gap: 16px;
+    padding: 20px; /* You can adjust or remove this padding */
+  }
+  .btn-open {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #0b74de;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(11, 116, 222, 0.18);
+    transition: background-color 0.2s;
+  }
+  .btn-open:hover {
+    background: #0a63be;
+  }
+
+  /* modal overlay */
+  .gallery-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--overlay);
+    z-index: 1200;
+    overflow: auto;
+    padding: 16px;
+    font-family: system-ui, -apple-system, Roboto, "Noto Sans Thai", sans-serif;
+  }
+  .gallery-overlay.open {
+    display: flex;
+  }
+
+  /* modal container */
+  .gallery-modal {
+    max-width: 1100px;
+    width: 100%;
+    background: transparent;
+    border-radius: 12px;
+    color: var(--card);
+  }
+
+  /* top row: title + close */
+  .gallery-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .gallery-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* grid of thumbnails */
+  .thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .thumb {
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 0;
+    padding-bottom: 66%;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+    .thumb.active {
+    border-color: #0b74de;
+  }
+  .thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .25s;
+  }
+  .thumb:hover img {
+    transform: scale(1.05);
+  }
+
+  /* viewer (big image + controls) */
+  .viewer {
+    margin-top: 16px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-direction: column;
+  }
+  .viewer-main {
+    width: 100%;
+    max-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .viewer-main img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .6);
+  }
+
+  .controls {
+    width: 100%;
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .thumb-strip {
+    display: flex;
+    gap: 8px;
+    overflow: auto;
+    padding: 10px 0;
+    width: 100%;
+  }
+
+  /* responsive tweaks */
+  @media (min-width: 900px) {
+    .gallery-modal {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 18px;
+      align-items: start;
+    }
+    .left-column { order: 1 }
+    .right-column { order: 2 }
+    .viewer { margin-top: 0 }
+  }
+  /* accessibility focus */
+  .ctrl-btn:focus, .close-btn:focus, .btn-open:focus, .thumb:focus {
+    outline: 3px solid rgba(11, 116, 222, 0.4);
+    outline-offset: 2px;
+  }
+
+/* PC Layout Adjustments */
+@media (min-width: 1024px) {
+    body {
+        font-size: 16px;
+    }
+
+    .nav-container,
+    .main-content-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .navbar .nav-menu {
+        display: flex;
+        position: static;
+        background: none;
+        width: auto;
+    }
+
+    .navbar .hamburger {
+        display: none;
+    }
+
+    .nav-link {
+        padding: 10px 15px;
+    }
+
+    .slide-text-inline-container,
+    .header,
+    .virtual-tour-section,
+    .facilities-section,
+    .nearby-section-container,
+    .intro {
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 20px;
+    }
+
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    
+    .full-width-image {
+        max-width: 1200px;
+        margin: 20px auto;
+        display: block;
+    }
+
+    .login-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 0;
+    }
+}
+/* วางโค้ดส่วนนี้ไว้ใน <style> ของคุณได้เลย
+*/
+
+body {
+    background-color: #f0f2f5; /* เปลี่ยนสีพื้นหลังเว็บเป็นเทาอ่อน */
+    margin: 0; /* ลบระยะขอบเริ่มต้นของ body */
+}
+
+.main-container {
+    max-width: 1200px;   /* กำหนดความกว้างสูงสุดของกรอบ */
+    margin: 30px auto;   /* จัดให้อยู่ตรงกลาง (เว้นขอบบน-ล่าง 30px) */
+    background-color: white; /* ทำให้กรอบเป็นสีขาว */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* เพิ่มเงาให้ดูมีมิติ */
+    border-radius: 8px;  /* ทำให้ขอบมนเล็กน้อย (ถ้าไม่ต้องการให้ลบบรรทัดนี้) */
+    overflow: hidden;    /* สำคัญมาก! ใช้ซ่อนส่วนเกินของรูปภาพที่อาจล้นออกมาจากขอบมน */
+}
+
+/* ทำให้รูปสไลด์แบนเนอร์เต็มความกว้างของกรอบพอดี */
+.main-banner {
+    width: 100%;
+}
+ body {
+        background-color: #f0f2f5;
+        margin: 0;
+        font-family: 'Sarabun', sans-serif;
+    }
+
+    /* 2. ทำให้ Navbar (ส่วนบนสุด) พื้นหลังขาวและเต็มความกว้าง */
+    .navbar {
+        background-color: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+     .main-container {
+        max-width: 1200px;
+        margin: 30px auto; /* เว้นระยะจากขอบบน/ล่าง และจัดกลาง */
+        background-color: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* เงาจางๆ */
+        border-radius: 8px;
+        overflow: hidden; /* ซ่อนส่วนที่ล้นออกมาจากขอบมน */
+    }
+    
+    /* 4. จัดระเบียบระยะห่างภายในกรอบ */
+    .slide-text-inline-container,
+    .gallery-buttons-container,
+    .virtual-tour-section,
+    .facilities-section,
+    .nearby-section-container,
+    .login-section,
+    .intro {
+        padding: 20px 40px; /* เพิ่มระยะห่างซ้ายขวาให้เนื้อหาไม่ชิดขอบ */
+    }
+
+    .full-width-image {
+        max-width: 100%; /* ทำให้รูปภาพเต็มความกว้างของกรอบพอดี */
+        display: block;
+    }
+
+    /* ทำให้การ์ดแสดงผลสวยงามบน PC */
+    @media (min-width: 1024px) {
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .navbar .hamburger {
+            display: none;
+        }
+        .navbar .nav-menu {
+            display: flex;
+        }
+    }
+</style>
+
+
+<div class="gallery-buttons-container">
+  <button class="btn-open" id="openGallery1">2 Bedrooms (คลิก)</button>
+
+  <button class="btn-open" id="openGallery2">Studio (คลิก)</button>
+</div>
+
+<div class="gallery-overlay" id="galleryOverlay1" role="dialog" aria-modal="true" aria-labelledby="galleryTitle1">
+    <div class="gallery-modal">
+        <div class="left-column">
+            <div class="gallery-header">
+                <div class="gallery-title" id="galleryTitle1">รูปห้องทั้งหมด (ชุดที่ 1)</div>
+                <button class="close-btn" id="closeBtn1" aria-label="ปิด">ปิด ✕</button>
+            </div>
+            <div class="thumb-grid" id="thumbGrid1"></div>
+        </div>
+        <div class="right-column">
+            <div class="viewer" aria-live="polite">
+                <div class="viewer-main">
+                    <img id="viewerImg1" src="" alt="รูปใหญ่" />
+                </div>
+                <div class="controls">
+                    <button class="ctrl-btn" id="prevBtn1" aria-label="ก่อนหน้า">◀ ก่อน</button>
+                    <button class="ctrl-btn" id="nextBtn1" aria-label="ถัดไป">ถัดไป ▶</button>
+                    <div style="flex:1"></div>
+                    <button class="ctrl-btn" id="downloadBtn1" aria-label="ดาวน์โหลดรูป">ดาวน์โหลด</button>
+                </div>
+                <div class="thumb-strip" id="thumbStrip1"></div>
             </div>
         </div>
     </div>
-</section>
 </div>
+
+<div class="gallery-overlay" id="galleryOverlay2" role="dialog" aria-modal="true" aria-labelledby="galleryTitle2">
+    <div class="gallery-modal">
+        <div class="left-column">
+            <div class="gallery-header">
+                <div class="gallery-title" id="galleryTitle2">รูปห้องทั้งหมด (ชุดที่ 2)</div>
+                <button class="close-btn" id="closeBtn2" aria-label="ปิด">ปิด ✕</button>
+            </div>
+            <div class="thumb-grid" id="thumbGrid2"></div>
+        </div>
+        <div class="right-column">
+            <div class="viewer" aria-live="polite">
+                <div class="viewer-main">
+                    <img id="viewerImg2" src="" alt="รูปใหญ่" />
+                </div>
+                <div class="controls">
+                    <button class="ctrl-btn" id="prevBtn2" aria-label="ก่อนหน้า">◀ ก่อน</button>
+                    <button class="ctrl-btn" id="nextBtn2" aria-label="ถัดไป">ถัดไป ▶</button>
+                    <div style="flex:1"></div>
+                    <button class="ctrl-btn" id="downloadBtn2" aria-label="ดาวน์โหลดรูป">ดาวน์โหลด</button>
+                </div>
+                <div class="thumb-strip" id="thumbStrip2"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==================================================================
+// SCRIPT FOR GALLERY 1
+// ==================================================================
+{
+const images1 = [
+"image/IMG_20250725_113950_00_001.jpg",
+"image/IMG_20250725_113950_00_001(1).jpg",
+"image/IMG_20250725_113950_00_001(2).jpg",
+"image/IMG_20250725_113950_00_001(3).jpg",
+"image/IMG_20250725_114059_00_002.jpg",
+"image/IMG_20250725_114430_00_005.jpg",
+"image/IMG_20250725_114430_00_005(1).jpg",
+"image/IMG_20250725_114707_00_008.jpg",
+"image/IMG_20250725_114707_00_008(1).jpg",
+"image/IMG_20250725_114707_00_008(2).jpg",
+"image/IMG_20250725_114707_00_008(1).jpg"
+];
+
+const openBtn = document.getElementById('openGallery1');
+const overlay = document.getElementById('galleryOverlay1');
+const closeBtn = document.getElementById('closeBtn1');
+const thumbGrid = document.getElementById('thumbGrid1');
+const viewerImg = document.getElementById('viewerImg1');
+const prevBtn = document.getElementById('prevBtn1');
+const nextBtn = document.getElementById('nextBtn1');
+const thumbStrip = document.getElementById('thumbStrip1');
+const downloadBtn = document.getElementById('downloadBtn1');
+let currentIndex = 0;
+
+function buildThumbnails() {
+thumbGrid.innerHTML = "";
+thumbStrip.innerHTML = "";
+images1.forEach((src, i) => {
+  // Main grid thumbnail
+  const btn = document.createElement('button');
+  btn.className = 'thumb';
+  btn.setAttribute('aria-label', `รูปที่ ${i + 1}`);
+  btn.innerHTML = `<img loading="lazy" src="${src}" alt="thumb ${i + 1}" />`;
+  btn.addEventListener('click', () => showImage(i));
+  thumbGrid.appendChild(btn);
+
+  // Strip thumbnail
+  const sbtn = btn.cloneNode(true);
+  sbtn.style.width = '88px';
+  sbtn.style.height = 'auto';
+  sbtn.style.paddingBottom = 'calc(88px * 0.66)'; // maintain aspect ratio
+  sbtn.addEventListener('click', () => showImage(i));
+  thumbStrip.appendChild(sbtn);
+});
+}
+
+function openGallery() {
+buildThumbnails();
+overlay.classList.add('open');
+showImage(0);
+closeBtn.focus();
+document.body.style.overflow = 'hidden';
+}
+
+function closeGallery() {
+overlay.classList.remove('open');
+document.body.style.overflow = '';
+}
+
+function showImage(i) {
+if (i < 0) i = images1.length - 1;
+if (i >= images1.length) i = 0;
+currentIndex = i;
+viewerImg.src = images1[i];
+viewerImg.alt = `รูปที่ ${i + 1}`;
+
+// Update active state for both grids
+[...thumbGrid.children].forEach((thumb, index) => thumb.classList.toggle('active', index === i));
+const stripThumbs = [...thumbStrip.children];
+stripThumbs.forEach((thumb, index) => thumb.classList.toggle('active', index === i));
+
+if (stripThumbs[i]) {
+  stripThumbs[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+}
+
+openBtn.addEventListener('click', openGallery);
+closeBtn.addEventListener('click', closeGallery);
+overlay.addEventListener('click', (e) => {
+if (e.target === overlay) closeGallery();
+});
+prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+downloadBtn.addEventListener('click', () => {
+const a = document.createElement('a');
+a.href = images1[currentIndex];
+a.download = `room-${currentIndex + 1}.jpg`;
+document.body.appendChild(a);
+a.click();
+a.remove();
+});
+
+document.addEventListener('keydown', (e) => {
+if (!overlay.classList.contains('open')) return;
+if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+if (e.key === 'Escape') closeGallery();
+});
+}
+
+// ==================================================================
+// SCRIPT FOR GALLERY 2
+// ==================================================================
+{
+// <<< --- เปลี่ยน URL รูปภาพสำหรับแกลเลอรีชุดที่ 2 ที่นี่ --- >>>
+const images2 = [
+"image/IMG_1.jpg",
+"image/IMG_2.jpg",
+"image/IMG_3.jpg",
+"image/IMG_4.jpg",
+"image/IMG_5.jpg",
+"image/IMG_6.jpg",
+"image/IMG_7.jpg",
+"image/IMG_8.jpg",
+"image/IMG_9.jpg",
+"image/IMG_10.jpg",
+"image/IMG_11.jpg",
+"image/IMG_12.jpg",
+"image/IMG_13.jpg",
+"image/IMG_14.jpg"
+];
+
+const openBtn = document.getElementById('openGallery2');
+const overlay = document.getElementById('galleryOverlay2');
+const closeBtn = document.getElementById('closeBtn2');
+const thumbGrid = document.getElementById('thumbGrid2');
+const viewerImg = document.getElementById('viewerImg2');
+const prevBtn = document.getElementById('prevBtn2');
+const nextBtn = document.getElementById('nextBtn2');
+const thumbStrip = document.getElementById('thumbStrip2');
+const downloadBtn = document.getElementById('downloadBtn2');
+let currentIndex = 0;
+
+function buildThumbnails() {
+thumbGrid.innerHTML = "";
+thumbStrip.innerHTML = "";
+images2.forEach((src, i) => {
+  // Main grid thumbnail
+  const btn = document.createElement('button');
+  btn.className = 'thumb';
+  btn.setAttribute('aria-label', `รูปที่ ${i + 1}`);
+  btn.innerHTML = `<img loading="lazy" src="${src}" alt="thumb ${i + 1}" />`;
+  btn.addEventListener('click', () => showImage(i));
+  thumbGrid.appendChild(btn);
+
+  // Strip thumbnail
+  const sbtn = btn.cloneNode(true);
+  sbtn.style.width = '88px';
+  sbtn.style.height = 'auto';
+  sbtn.style.paddingBottom = 'calc(88px * 0.66)';
+  sbtn.addEventListener('click', () => showImage(i));
+  thumbStrip.appendChild(sbtn);
+});
+}
+
+function openGallery() {
+buildThumbnails();
+overlay.classList.add('open');
+showImage(0);
+closeBtn.focus();
+document.body.style.overflow = 'hidden';
+}
+
+function closeGallery() {
+overlay.classList.remove('open');
+document.body.style.overflow = '';
+}
+
+function showImage(i) {
+if (i < 0) i = images2.length - 1;
+if (i >= images2.length) i = 0;
+currentIndex = i;
+viewerImg.src = images2[i];
+viewerImg.alt = `รูปที่ ${i + 1}`;
+
+[...thumbGrid.children].forEach((thumb, index) => thumb.classList.toggle('active', index === i));
+const stripThumbs = [...thumbStrip.children];
+stripThumbs.forEach((thumb, index) => thumb.classList.toggle('active', index === i));
+
+if (stripThumbs[i]) {
+  stripThumbs[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+}
+
+openBtn.addEventListener('click', openGallery);
+closeBtn.addEventListener('click', closeGallery);
+overlay.addEventListener('click', (e) => {
+if (e.target === overlay) closeGallery();
+});
+prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+downloadBtn.addEventListener('click', () => {
+const a = document.createElement('a');
+a.href = images2[currentIndex];
+a.download = `suite-${currentIndex + 1}.jpg`;
+document.body.appendChild(a);
+a.click();
+a.remove();
+});
+
+document.addEventListener('keydown', (e) => {
+if (!overlay.classList.contains('open')) return;
+if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+if (e.key === 'Escape') closeGallery();
+});
+}
+</script>
+
+
     
     <div class="virtual-tour-section">
         <h3>ภาพถนนรอบโครงการ (Street View)</h3>
@@ -261,38 +816,77 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
   <section class="facilities-section">
   <h2 class="facilities-title">สิ่งอำนวยความสะดวก</h2>
   <div class="card-container">
-    <div class="facility-card">
-      <i class="fas fa-wind icon-left"></i>
-      <h3>แอร์</h3>
-      <p>เย็นสบายทั่วทุกมุมห้อง</p>
-    </div>
-    <div class="facility-card">
-      <i class="fas fa-couch icon-left"></i>
-      <h3>เฟอร์นิเจอร์</h3>
-      <p>เตียง ตู้ โต๊ะ ครบชุด</p>
-    </div>
-    <div class="facility-card">
-      <i class="fas fa-shower icon-left"></i>
-      <h3>เครื่องทำน้ำอุ่น</h3>
-      <p>อาบน้ำอุ่นสบาย ผ่อนคลายทุกเวลา</p>
-    </div>
-    <div class="facility-card">
-      <i class="fas fa-id-card icon-left"></i>
-      <h3>ระบบคีย์การ์ด</h3>
-      <p>เข้า-ออกอาคารปลอดภัย</p>
-    </div>
-    <div class="facility-card">
-      <i class="fas fa-door-closed icon-left"></i>
-      <h3>Digital Doorlock</h3>
-      <p>ประตูดิจิทัลทุกห้อง</p>
-    </div>
-    <div class="facility-card">
-      <i class="fas fa-shield-alt icon-left"></i>
-      <h3>กล้องวงจรปิด</h3>
-      <p>CCTV และ รปภ. 24 ชม.</p>
-    </div>
+    
+    <a 
+        class="clickable-card" 
+        style="background-image: url('image/Ari.png');">
+        <div class="card-content">
+            <i class="fas fa-wind icon-left"></i>
+            <div class="text-group">
+                <h3>แอร์</h3>
+                <p>เย็นสบายทั่วทุกมุมห้อง</p>
+            </div>
+        </div>
+    </a>
+        <a 
+        class="clickable-card" 
+        style="background-image: url('image/Furniture.jpg.png');">
+        <div class="card-content">
+            <i class="fas fa-couch icon-left"></i>
+            <div class="text-group">
+                <h3>เฟอร์นิเจอร์</h3>
+                <p>เตียง ตู้ โต๊ะ ครบชุด</p>
+            </div>
+        </div>
+    </a>
+        <a 
+        class="clickable-card" 
+        style="background-image: url('image/น้ำอุ่น.jpg.png');">
+        <div class="card-content">
+            <i class="fas fa-shower icon-left"></i>
+            <div class="text-group">
+                <h3>เครื่องทำน้ำอุ่น</h3>
+                <p>อาบน้ำอุ่นสบาย ผ่อนคลายทุกเวลา</p>
+            </div>
+        </div>
+    </a>
+        <a 
+        class="clickable-card" 
+        style="background-image: url('image/คีย์.jpg.png');">
+        <div class="card-content">
+            <i class="fas fa-id-card icon-left"></i>
+            <div class="text-group">
+                <h3>ระบบคีย์การ์ด</h3>
+                <p>เข้า-ออกอาคารปลอดภัย</p>
+            </div>
+        </div>
+    </a>
+     <a 
+        class="clickable-card" 
+        style="background-image: url('image/ประตู.jpg.png');">
+        <div class="card-content">
+            <i class="fas fa-door-closed icon-left"></i>
+            <div class="text-group">
+                <h3>Digital Doorlock</h3>
+                <p>ประตูดิจิทัลทุกห้อง</p>
+            </div>
+        </div>
+    </a>
+     <a 
+        class="clickable-card" 
+        style="background-image: url('image/กล้อง.png');">
+        <div class="card-content">
+    <i class="fas fa-shield-alt icon-left"></i>
+            <div class="text-group">
+                <h3>กล้องวงจรปิด</h3>
+    <p>CCTV และ รปภ. 24 ชม.</p>
+            </div>
+        </div>
+    </a>
+
   </div>
 </section>
+<div class="nearby-section-container">
 <div style="font-family: 'Segoe UI', sans-serif; color: #000000; line-height: 1.8; padding: 20px; max-width: 600px; margin: auto;">
     <h2 style="text-align: center; color: #000000; margin-bottom: 30px;">สถานที่ใกล้เคียง</h2>
 </div>
@@ -384,107 +978,101 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
     </a>
 
 </div>
+</div>
+
+<style>
+    /* Import Google Fonts for Thai characters */
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
+
+    /* Apply base styles */
+    .font-sarabun {
+        font-family: 'Sarabun', sans-serif;
+    }
+</style>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<div class="font-sarabun bg-gray-50 flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8">
+    <div class="w-full max-w-2xl mx-auto space-y-8">
+
+        <div class="bg-white rounded-xl  overflow-hidden">
+            <div class="p-6">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center text-gray-800">แบบแปลนโครงการ</h2>
+            </div>
+            <img src="image/113.png" alt="แปลนบ้าน" class="w-full h-auto" />
+        </div>
+
+        <div class="bg-white rounded-xl  overflow-hidden">
+            <a href="https://maps.app.goo.gl/Z4vf2emmVEJ38TKKA" target="_blank" rel="noopener">
+                <img src="image/map.png" alt="แผนที่ TUANG NGERN" class="w-full h-auto" />
+            </a>
+        </div>
+
+        <div class="bg-white rounded-xl  p-6 sm:p-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">เข้าสู่ระบบและจองห้อง</h2>
+            <div class="space-y-4 flex flex-col items-center">
+
+                <div id="g_id_onload"
+                     data-client_id="179314587072-iap68qkpgrou24dtjbdipa2tgavosnh0.apps.googleusercontent.com"
+                     data-context="signin"
+                     data-ux_mode="popup"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-shape="pill"
+                     data-theme="outline"
+                     data-text="signin_with"
+                     data-size="large"
+                     data-logo_alignment="left">
+                </div>
+
+                <a href="/auth/facebook" class="w-full max-w-xs">
+                    <button class="w-full flex items-center justify-center gap-3 text-white bg-[#4267B2] hover:bg-[#365899] focus:ring-4 focus:outline-none focus:ring-[#4267B2]/50 font-semibold rounded-full px-5 py-3 transition-colors duration-300">
+                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 8 19">
+                            <path fill-rule="evenodd" d="M6.135 3H8V0H6.135a4.147 4.147 0 0 0-4.142 4.142V6H0v3h2v9.938h3V9h2.021l.592-3H5V3.591A.6.6 0 0 1 5.592 3h.543Z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>เข้าสู่ระบบด้วย Facebook</span>
+                    </button>
+                </a>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSftE6WEjNFjHYD0coHq7aLEG41vVd7YLeloDIHW5--P2XzZag/viewform" target="_blank" rel="noopener" class="w-full max-w-xs">
+                    <button class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-bold rounded-full text-lg px-5 py-3 transition-colors duration-300">
+                        จองห้อง
+                    </button>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-        const USE_DIRECTIONS = false;
-        document.querySelectorAll('.clickable-card').forEach(card => {
-            const place = (card.dataset.place || '').trim();
-            if (!place) return;
-            const base = USE_DIRECTIONS
-                ? 'https://www.google.com/maps/dir/?api=1&destination='
-                : 'https://www.google.com/maps/search/?api=1&query=';
-            card.href = base + encodeURIComponent(place);
-            card.target = '_blank';
-            card.rel = 'noopener';
-        });
-    </script>
+    function handleCredentialResponse(response) {
+        console.log("Encoded JWT ID token: " + response.credential);
+        fetch('/api/google-verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: response.credential })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                console.log('Login successful:', data.user);
+                window.location.href = '/dashboard';
+            } else {
+                console.error('Login failed:', data.error);
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
 
-    <div style="font-family: 'Segoe UI', sans-serif; color: #000000; line-height: 1.8; padding: 20px; max-width: 600px; margin: auto;">
-        <h2 style="text-align: center; color: #000000; margin-bottom: 30px;">แบบแปลนโครงการ</h2>
-    </div>
-    <img src="image/113.png" alt="แปลนบ้าน" class="full-width-image" />
-    <a href="https://maps.app.goo.gl/Z4vf2emmVEJ38TKKA" target="_blank">
-        <img src="image/map.png" alt="แผนที่ TUANG NGERN" class="full-width-image" />
-    </a>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ลงชื่อเข้าใช้ด้วย Google</title>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-</head>
-<a href="/auth/facebook">
-  <button style="padding:10px 20px; background-color:#4267B2; color:white; border:none; border-radius:5px;">
-    Login with Facebook
-  </button>
-</a>
-
-<body>
-
-    <h2>เข้าสู่ระบบเว็บไซต์คอนโด</h2>
-
-    <div id="g_id_onload"
-         data-client_id="179314587072-iap68qkpgrou24dtjbdipa2tgavosnh0.apps.googleusercontent.com"
-         data-context="signin"
-         data-ux_mode="popup"
-         data-callback="handleCredentialResponse"
-         data-auto_prompt="false">
-    </div>
-
-    <div class="g_id_signin"
-         data-type="standard"
-         data-shape="pill"
-         data-theme="outline"
-         data-text="signin_with"
-         data-size="large"
-         data-logo_alignment="left">
-    </div>
-
-    <script>
-        // ฟังก์ชันนี้จะถูกเรียกเมื่อผู้ใช้ลงชื่อเข้าใช้สำเร็จ
-        function handleCredentialResponse(response) {
-            // 'response.credential' คือ ID Token ที่มีข้อมูลผู้ใช้
-            console.log("Encoded JWT ID token: " + response.credential);
-
-            // ส่ง ID Token ไปให้โค้ดหลังบ้านของคุณเพื่อยืนยันตัวตน
-            fetch('/api/google-verify', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ token: response.credential })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    console.log('Login successful:', data.user);
-                    // นำผู้ใช้ไปยังหน้าถัดไป เช่น หน้า Dashboard
-                    window.location.href = '/dashboard'; 
-                } else {
-                    console.error('Login failed:', data.error);
-                }
-            })
-            .catch(error => console.error('Error:', error));
-        }
-    </script>
-
-   <section class="intro">
-  <h2>เริ่มต้นจองห้องพักของคุณวันนี้</h2>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSftE6WEjNFjHYD0coHq7aLEG41vVd7YLeloDIHW5--P2XzZag/viewform" 
-     target="_blank" 
-     class="booking-btn">
-     จองห้อง
-  </a>
-</section>
-
-<title>ระบบจองห้อง</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
-            color: #1f2937;
-        }
-    </style>
-      
+<script src="https://cdn.tailwindcss.com"></script>
+    </body>
+          </div>
+<section class="section-fullbleed">
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-left">
@@ -505,5 +1093,5 @@ document.getElementById("hamburgerBtn").addEventListener("click", () => {
     </footer>
     
     <script src="script.js"></script>
-</body>
+
 </html>
